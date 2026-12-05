@@ -1,58 +1,77 @@
 name: ci
-# Thin: the logic is paperboat's scripts/ (check_index.py, sign_index.py) and its CLI, at paperboat's main.
+# Thin: the logic is paperboat's scripts/ (check_index.py, sign_index.py) and its CLI, at PAPERBOAT_REF.
 on:
   push:
     branches: [main]
   pull_request:
 
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}  # main's runs sign it: each one finishes, in order
+env:
+  # paperboat's code this CI runs, with the signing key on main: a fixed commit, bumped deliberately (to a release's)
+  PAPERBOAT_REF: 699be44067e024dac0e959619da3277fb534c5d3
+
+concurrency:  # main's runs one at a time, none cancelled: each signs main's tip as it finds it
+  group: ${{ github.workflow }}-${{ github.event_name == 'push' && 'main' || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
 
 jobs:
-  check:
+  check-and-sign:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:
       contents: write  # on main, the signing commit
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-        with: { fetch-depth: 0 }
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event_name == 'push' && 'main' || '' }}  # on main its tip, so what is signed is what is checked
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-        with: { repository: paperboatlab/paperboat, ref: main, path: .paperboat, persist-credentials: false }
+        with: { repository: paperboatlab/paperboat, ref: "${{ env.PAPERBOAT_REF }}", path: .paperboat, persist-credentials: false }
       - run: sudo apt-get update && sudo apt-get install -y ninja-build g++-14 nlohmann-json3-dev
       - name: build the paperboat CLI
         env: { CXX: g++-14, CC: gcc-14 }
         run: |
           cmake -S .paperboat -B "$RUNNER_TEMP/build" -G Ninja -DCMAKE_BUILD_TYPE=Release -DPAPERBOAT_BUILD_TESTS=OFF
           cmake --build "$RUNNER_TEMP/build" --target paperboat
-      - name: pins at their tags; a published version never rewritten
-        env: { BASE: "${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || github.event.before }}" }
+      - name: the key paperboat's latest release ships for this index
+        env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          base=$BASE
-          case "$base" in ''|0000000000000000000000000000000000000000) base= ;; esac
-          python3 .paperboat/scripts/check_index.py . ${base:+--base "$base"}
+          tag=$(gh api repos/paperboatlab/paperboat/releases --jq '.[0].tag_name')
+          curl -fsSL "https://raw.githubusercontent.com/paperboatlab/paperboat/$tag/indexes.toml" -o "$RUNNER_TEMP/platform.toml" || : > "$RUNNER_TEMP/platform.toml"
+          key=$(python3 -c 'import sys,tomllib;print(next((i.get("key","") for i in tomllib.load(open(sys.argv[1],"rb")).get("index",[]) if i.get("name")=="paperboatlab"),""))' "$RUNNER_TEMP/platform.toml")
+          echo "PLATFORM_KEY=$key" >> "$GITHUB_ENV"
+          echo "paperboat $tag records: ${key:-no key}"
+      - name: pins at their tags; a published version never rewritten; [signing] only once a release has the key
+        env: { BASE: "${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || '' }}" }
+        run: |
+          base=${BASE:-$(git log -1 --format=%H -- SHA256SUMS.sig)}  # on main: as last signed
+          python3 .paperboat/scripts/check_index.py . ${base:+--base "$base"} --platform "$RUNNER_TEMP/platform.toml"
       - name: paperboat reads every entry (signed with a throwaway key)
         run: |
           t=$(mktemp -d); cp -r index.toml packages "$t"
           ssh-keygen -q -t ed25519 -N '' -f "$RUNNER_TEMP/throwaway"
           python3 .paperboat/scripts/sign_index.py "$t" "$RUNNER_TEMP/throwaway"
-          HOME=$RUNNER_TEMP/home PAPERBOAT_HOME=$RUNNER_TEMP/home/pb "$RUNNER_TEMP/build/paperboat" index add check "$t" --key "$(cat "$RUNNER_TEMP/throwaway.pub")" 2> err.log || { cat err.log; exit 1; }
-          if [ -s err.log ]; then cat err.log; echo "::error::paperboat warned about this index"; exit 1; fi
-      - name: sign (main, with INDEX_SIGNING_KEY)
+          HOME=$RUNNER_TEMP/home PAPERBOAT_HOME=$RUNNER_TEMP/home/pb "$RUNNER_TEMP/build/paperboat" index add check "$t" --key "$(cat "$RUNNER_TEMP/throwaway.pub")" 2> "$RUNNER_TEMP/err.log" || { cat "$RUNNER_TEMP/err.log"; exit 1; }
+          if [ -s "$RUNNER_TEMP/err.log" ]; then cat "$RUNNER_TEMP/err.log"; echo "::error::paperboat warned about this index"; exit 1; fi
+      - name: sign main (INDEX_SIGNING_KEY), checked against the key paperboat ships
         if: github.event_name == 'push'
         env: { INDEX_SIGNING_KEY: "${{ secrets.INDEX_SIGNING_KEY }}" }
         run: |
-          if [ -z "$INDEX_SIGNING_KEY" ]; then echo "::notice::no INDEX_SIGNING_KEY secret yet: not signed"; exit 0; fi
+          declared=$(python3 -c 'import tomllib;print(tomllib.load(open("index.toml","rb")).get("signing",{}).get("key",""))')
+          if [ -z "$INDEX_SIGNING_KEY" ]; then
+            if [ -n "$declared" ]; then echo "::error::index.toml declares [signing] but there is no INDEX_SIGNING_KEY secret: main is unsigned"; exit 1; fi
+            echo "::notice::no INDEX_SIGNING_KEY secret yet: not signed"; exit 0
+          fi
           umask 077; printf '%s\n' "$INDEX_SIGNING_KEY" > "$RUNNER_TEMP/key"
           python3 .paperboat/scripts/sign_index.py . "$RUNNER_TEMP/key"
-          rm -f "$RUNNER_TEMP/key"
-          # checked as a user's paperboat checks it: against the key index.toml declares
-          HOME=$RUNNER_TEMP/home2 PAPERBOAT_HOME=$RUNNER_TEMP/home2/pb "$RUNNER_TEMP/build/paperboat" index add signed .
-          git add SHA256SUMS SHA256SUMS.sig
-          git diff --cached --quiet && exit 0
+          own=$(ssh-keygen -y -f "$RUNNER_TEMP/key"); rm -f "$RUNNER_TEMP/key"
+          # as a user's paperboat reads it: against the key its release ships (until one does, the secret's own)
+          check_key=${PLATFORM_KEY:-$own}
+          [ -n "$PLATFORM_KEY" ] || echo "::notice::paperboat ships no key for this index yet: checked against the secret's own"
+          HOME=$RUNNER_TEMP/home2 PAPERBOAT_HOME=$RUNNER_TEMP/home2/pb "$RUNNER_TEMP/build/paperboat" index add signed . --key "$check_key" 2> "$RUNNER_TEMP/err.log" || { cat "$RUNNER_TEMP/err.log"; exit 1; }
+          if [ -s "$RUNNER_TEMP/err.log" ]; then cat "$RUNNER_TEMP/err.log"; echo "::error::signed, but paperboat skips some of it"; exit 1; fi
+          git add index.toml SHA256SUMS SHA256SUMS.sig
           git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "sign the index [skip ci]"
-          git push origin HEAD:main
+          git push origin HEAD:main  # fails, loudly, if main moved on: its own run signs it

@@ -1,0 +1,58 @@
+name: ci
+# Thin: the logic is paperboat's scripts/ (check_index.py, sign_index.py) and its CLI, at paperboat's main.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}  # main's runs sign it: each one finishes, in order
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write  # on main, the signing commit
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with: { fetch-depth: 0 }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with: { repository: paperboatlab/paperboat, ref: main, path: .paperboat, persist-credentials: false }
+      - run: sudo apt-get update && sudo apt-get install -y ninja-build g++-14 nlohmann-json3-dev
+      - name: build the paperboat CLI
+        env: { CXX: g++-14, CC: gcc-14 }
+        run: |
+          cmake -S .paperboat -B "$RUNNER_TEMP/build" -G Ninja -DCMAKE_BUILD_TYPE=Release -DPAPERBOAT_BUILD_TESTS=OFF
+          cmake --build "$RUNNER_TEMP/build" --target paperboat
+      - name: pins at their tags; a published version never rewritten
+        env: { BASE: "${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || github.event.before }}" }
+        run: |
+          base=$BASE
+          case "$base" in ''|0000000000000000000000000000000000000000) base= ;; esac
+          python3 .paperboat/scripts/check_index.py . ${base:+--base "$base"}
+      - name: paperboat reads every entry (signed with a throwaway key)
+        run: |
+          t=$(mktemp -d); cp -r index.toml packages "$t"
+          ssh-keygen -q -t ed25519 -N '' -f "$RUNNER_TEMP/throwaway"
+          python3 .paperboat/scripts/sign_index.py "$t" "$RUNNER_TEMP/throwaway"
+          HOME=$RUNNER_TEMP/home PAPERBOAT_HOME=$RUNNER_TEMP/home/pb "$RUNNER_TEMP/build/paperboat" index add check "$t" --key "$(cat "$RUNNER_TEMP/throwaway.pub")" 2> err.log || { cat err.log; exit 1; }
+          if [ -s err.log ]; then cat err.log; echo "::error::paperboat warned about this index"; exit 1; fi
+      - name: sign (main, with INDEX_SIGNING_KEY)
+        if: github.event_name == 'push'
+        env: { INDEX_SIGNING_KEY: "${{ secrets.INDEX_SIGNING_KEY }}" }
+        run: |
+          if [ -z "$INDEX_SIGNING_KEY" ]; then echo "::notice::no INDEX_SIGNING_KEY secret yet: not signed"; exit 0; fi
+          umask 077; printf '%s\n' "$INDEX_SIGNING_KEY" > "$RUNNER_TEMP/key"
+          python3 .paperboat/scripts/sign_index.py . "$RUNNER_TEMP/key"
+          rm -f "$RUNNER_TEMP/key"
+          # checked as a user's paperboat checks it: against the key index.toml declares
+          HOME=$RUNNER_TEMP/home2 PAPERBOAT_HOME=$RUNNER_TEMP/home2/pb "$RUNNER_TEMP/build/paperboat" index add signed .
+          git add SHA256SUMS SHA256SUMS.sig
+          git diff --cached --quiet && exit 0
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "sign the index [skip ci]"
+          git push origin HEAD:main

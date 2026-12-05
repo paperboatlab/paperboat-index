@@ -1,0 +1,15 @@
+# Made by scripts/index_from_toolkits.py from paperboat's toolkits.toml; the index is the source from here on.
+paperboat-package = 1
+
+[package]
+name        = "opencv"
+version     = "0.1.0"
+description = "Image processing blocks, view monitor, and image station object (OpenCV)."
+publisher   = "paperboatlab"
+repo        = "https://github.com/paperboatlab/simplicial-toolkit-opencv.git"
+
+[[addon]]
+kind     = "toolkit"
+name     = "opencv"
+source   = { git = "https://github.com/paperboatlab/simplicial-toolkit-opencv.git", tag = "v0.1.0", commit = "f97ce82222540c918b12ecbdc9eb7b8bf25c1bcc" }
+provides = ["absdiff", "adaptive_threshold", "background", "bitwise", "blend", "blur", "canny", "centroid", "clahe", "close", "contours", "convert", "crop", "dilate", "distance", "draw", "equalize", "erode", "flip", "gray", "hough_circles", "hough_lines", "hsv_range", "image", "invert", "laplacian", "median", "normalize", "open", "resize", "rotate", "save", "sobel", "stats", "template_match", "view"]

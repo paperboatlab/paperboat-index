@@ -1,0 +1,15 @@
+# Made by scripts/index_from_toolkits.py from paperboat's toolkits.toml; the index is the source from here on.
+paperboat-package = 1
+
+[package]
+name        = "optimization"
+version     = "0.1.1"
+description = "Linear, quadratic and nonlinear programming blocks (OSQP, Ipopt)."
+publisher   = "paperboatlab"
+repo        = "https://github.com/paperboatlab/simplicial-toolkit-optimization.git"
+
+[[addon]]
+kind     = "toolkit"
+name     = "optimization"
+source   = { git = "https://github.com/paperboatlab/simplicial-toolkit-optimization.git", tag = "v0.1.1", commit = "4fb48b07af4a0797471ce548675a433bfa3111fd" }
+provides = ["lp", "nlp", "qp"]

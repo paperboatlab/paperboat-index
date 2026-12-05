@@ -1,0 +1,15 @@
+# Made by scripts/index_from_toolkits.py from paperboat's toolkits.toml; the index is the source from here on.
+paperboat-package = 1
+
+[package]
+name        = "meshop"
+version     = "0.1.0"
+description = "Triangle mesh blocks on VCGlib (GPL-3.0): load, save, stats and a print check."
+publisher   = "paperboatlab"
+repo        = "https://github.com/paperboatlab/simplicial-toolkit-meshop.git"
+
+[[addon]]
+kind     = "toolkit"
+name     = "meshop"
+source   = { git = "https://github.com/paperboatlab/simplicial-toolkit-meshop.git", tag = "v0.1.0", commit = "50c3eb75915516a1d59b503e33d348524ed9a14f" }
+provides = ["check", "import", "load", "mesh", "save", "stats"]

@@ -1,0 +1,18 @@
+# Made by scripts/index_from_toolkits.py from paperboat's toolkits.toml; the index is the source from here on.
+paperboat-package = 1
+
+[package]
+name        = "control"
+version     = "0.1.2"
+description = "Control blocks: filters, nonlinear and discrete blocks, lqr, observers and kalman, and per-step mpc, lp_step, nmpc (needs optimization)."
+publisher   = "paperboatlab"
+repo        = "https://github.com/paperboatlab/simplicial-toolkit-control.git"
+
+[dependencies]
+"optimization" = "*"
+
+[[addon]]
+kind     = "toolkit"
+name     = "control"
+source   = { git = "https://github.com/paperboatlab/simplicial-toolkit-control.git", tag = "v0.1.2", commit = "d6a3eba8c11997d37a4715aac42539d9c6d56b33" }
+provides = ["backlash", "biquad", "bode", "c2d", "controllability", "discrete_derivative", "ema", "filter", "foh", "friction", "kalman", "kalman_gain", "lag", "lead_lag", "lp_step", "lqr", "median", "moving_average", "mpc", "nmpc", "notch", "observability", "observer", "place", "quantizer", "rate_limiter", "rhs", "second_order", "state_feedback", "tapped_delay", "washout"]

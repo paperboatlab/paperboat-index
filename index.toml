@@ -2,3 +2,6 @@ paperboat-index = 1
 serial = 1796432905
 name = "paperboatlab"
 description = "Paperboat packages: every optional Simplicial toolkit, free"
+
+[signing]
+key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIA0wofY6+A9uv3Q3v2JOQn8miq5F0X9EjAardxlStVYA"

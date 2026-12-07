@@ -1,0 +1,44 @@
+paperboat-package = 1
+
+[package]
+name        = "optimization"
+version     = "0.2.0"
+description = "Linear, quadratic and nonlinear programming: Simplicial's optimization toolkit (OSQP, Ipopt) and JulixOptim for Julia (QP and LP on the toolkit's own solver code), with their examples."
+publisher   = "paperboatlab"
+repo        = "https://github.com/paperboatlab/simplicial-toolkit-optimization.git"
+
+[[addon]]
+kind     = "toolkit"
+name     = "optimization"
+source   = { git = "https://github.com/paperboatlab/simplicial-toolkit-optimization.git", tag = "v0.2.2", commit = "f4fdcf71a35543cdd4c6371791de8de6f2224667" }
+provides = ["lp", "nlp", "qp"]
+
+# JulixOptim.jl at its tag: quadprog and linprog on the toolkit's optimization.wasm. The julia runtime installs the
+# repository at that commit (pb#260), for every folder.
+[[addon]]
+kind     = "julia-package"
+name     = "JulixOptim"
+source   = { git = "https://github.com/paperboatlab/JulixOptim.jl.git", tag = "v0.1.0", commit = "47130bbfba4e3f8fa9539f90beaf904b307f406f" }
+provides = ["JulixOptim"]
+
+# The toolkit's examples, from its repository at the same commit (pb#296): each is checked there by paperboat example check.
+[[addon]]
+kind        = "example"
+name        = "opt-01-beam-sizing"
+description = "A quadratic program solved as one step in a Step flow: OSQP, the optimization toolkit"
+app         = "simplicial"
+source      = { git = "https://github.com/paperboatlab/simplicial-toolkit-optimization.git", commit = "f4fdcf71a35543cdd4c6371791de8de6f2224667", subdir = "examples/opt-01-beam-sizing" }
+
+[[addon]]
+kind        = "example"
+name        = "opt-02-production-plan"
+description = "A linear program solved as one step in a Step flow: OSQP, the optimization toolkit"
+app         = "simplicial"
+source      = { git = "https://github.com/paperboatlab/simplicial-toolkit-optimization.git", commit = "f4fdcf71a35543cdd4c6371791de8de6f2224667", subdir = "examples/opt-02-production-plan" }
+
+[[addon]]
+kind        = "example"
+name        = "opt-03-nonlinear-design"
+description = "A nonlinear program solved as one step in a Step flow: Ipopt, the optimization toolkit"
+app         = "simplicial"
+source      = { git = "https://github.com/paperboatlab/simplicial-toolkit-optimization.git", commit = "f4fdcf71a35543cdd4c6371791de8de6f2224667", subdir = "examples/opt-03-nonlinear-design" }

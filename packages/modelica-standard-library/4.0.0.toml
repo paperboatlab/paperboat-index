@@ -1,0 +1,15 @@
+paperboat-package = 1
+
+[package]
+name        = "modelica-standard-library"
+version     = "4.0.0"
+description = "The Modelica Standard Library 4.0.0, from the OpenModelica package index: for Articula and omc, in every folder."
+publisher   = "paperboatlab"
+repo        = "https://github.com/modelica/ModelicaStandardLibrary.git"
+
+# omc installs it from its own index (installPackage), at OpenModelica's maintenance build of 4.0.0
+[[addon]]
+kind     = "modelica-library"
+name     = "Modelica"
+source   = { registry = "OpenModelica index", version = "4.0.0+maint.om" }
+provides = ["Modelica", "ModelicaServices", "Complex"]

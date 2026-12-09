@@ -7,7 +7,7 @@ on:
 
 env:
   # paperboat's code this CI runs, with the signing key on main: a fixed commit, bumped deliberately (to a release's)
-  PAPERBOAT_REF: 0903f52b0ed14943c4ad35def44e98623bf850e6  # paperboat main with #502: an app's app.toml at packages/<app>/<version>/app.toml, which 0.5.0 never reads (QA N11)
+  PAPERBOAT_REF: 778ab30c187c9df54757d3c27843937e94552a9a  # paperboat#523: an entry 0.5.0 can't read at packages/<name>/<version>/paperboat-package.toml, which 0.5.0 never reads (QA NB3)
 
 concurrency:  # main's runs one at a time, none cancelled: each signs main's tip as it finds it
   group: ${{ github.workflow }}-${{ github.event_name == 'push' && 'main' || github.ref }}
@@ -55,6 +55,9 @@ jobs:
           python3 .paperboat/scripts/sign_index.py "$t" "$RUNNER_TEMP/throwaway"
           HOME=$RUNNER_TEMP/home PAPERBOAT_HOME=$RUNNER_TEMP/home/pb "$RUNNER_TEMP/build/paperboat" index add check "$t" --key "$(cat "$RUNNER_TEMP/throwaway.pub")" 2> "$RUNNER_TEMP/err.log" || { cat "$RUNNER_TEMP/err.log"; exit 1; }
           if [ -s "$RUNNER_TEMP/err.log" ]; then cat "$RUNNER_TEMP/err.log"; echo "::error::paperboat warned about this index"; exit 1; fi
+      - name: paperboat 0.5.0's own client reads every entry it sees, and says nothing (QA of 0.6.0, NB3)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: .paperboat/scripts/old_client_index.sh 0.5.0 "$PWD"
       - name: sign main (INDEX_SIGNING_KEY), checked against the key paperboat ships
         if: github.event_name == 'push'
         env: { INDEX_SIGNING_KEY: "${{ secrets.INDEX_SIGNING_KEY }}" }

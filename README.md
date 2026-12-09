@@ -9,8 +9,9 @@ Everything listed here is free. The format is described in paperboat's
 
 ```
 index.toml                         paperboat-index = 1, name, description, [signing] key
-packages/<name>/<version>.toml     one paperboat-package.toml per published version
-packages/<app>/<version>/app.toml  an app's package only: the app.toml in its release, byte for byte
+packages/<name>/<version>.toml                    one paperboat-package.toml per published version
+packages/<name>/<version>/paperboat-package.toml  instead, a version that Paperboat 0.5.0 can't read
+packages/<app>/<version>/app.toml                 an app's package only: the app.toml in its release, byte for byte
 SHA256SUMS, SHA256SUMS.sig         written by CI on main: don't edit
 ```
 
@@ -18,6 +19,11 @@ An entry is a `paperboat-package.toml`: `[package]` (name, version, description,
 `[dependencies]` (`"<package>" = "<version range>"`), and one `[[addon]]` per thing it installs:
 `kind` (`toolkit`, `app`, `runtime`, …), `name`, `source` pinned to a commit
 (`{ git = "…", tag = "v1.2.0", commit = "<40 hex>" }`) and what it `provides`.
+
+Paperboat 0.5.0 reads every `.toml` file directly in a package's folder as an entry, and warns on every command
+about one it can't read. An entry that uses a key it doesn't know (`plugin`, Paperboat 0.6.0) is therefore
+`packages/<name>/<version>/paperboat-package.toml`, a folder 0.5.0 never reads, and Paperboat 0.6.0 reads it from
+there (QA of paperboat 0.6.0, NB3: optimization 0.2.3 moved there, byte for byte). A version has one entry.
 
 An app is a package named after it (paperboat 0.6.0, pb#261). Its `app` add-on is the release's archive,
 `source = { url = "https://…/<app>-<version>.tar.gz", sha256 = "<64 hex>" }`, which holds one folder
@@ -59,6 +65,8 @@ deliberately: that code runs with the signing key. On every pull request and pus
   example from an archive has its `example.toml` there. A runtime add-on's `runtime.toml` pins its image by digest and
   names a signer, and `check_runtime_signers.py` (cosign) finds that digest signed by it;
 - `paperboat index add`: it must read every entry with no warning (the check signs a copy with a throwaway key).
+- `scripts/old_client_index.sh 0.5.0`: paperboat 0.5.0's own client, from its release, reads the index and must say
+  nothing about it: whatever it says, every 0.5.0 user sees on every command.
 
 On `main` (one run at a time, on main's tip) it then:
 

@@ -10,7 +10,7 @@ Everything listed here is free. The format is described in paperboat's
 ```
 index.toml                         paperboat-index = 1, name, description, [signing] key
 packages/<name>/<version>.toml     one paperboat-package.toml per published version
-packages/<app>/<version>.app.toml  an app's package only: the app.toml in its release, byte for byte
+packages/<app>/<version>/app.toml  an app's package only: the app.toml in its release, byte for byte
 SHA256SUMS, SHA256SUMS.sig         written by CI on main: don't edit
 ```
 
@@ -23,9 +23,11 @@ An app is a package named after it (paperboat 0.6.0, pb#261). Its `app` add-on i
 `source = { url = "https://…/<app>-<version>.tar.gz", sha256 = "<64 hex>" }`, which holds one folder
 `<app>-<version>` with the app's `app.toml` at its top. Its examples are `example` add-ons from the same archive with
 a `subdir`, so one download serves both. The app's `app.toml` is also published beside the entry as
-`<version>.app.toml` and signed with it: Paperboat reads it before the app is installed (`app list`, a command word's
-hint, the file types it opens). An entry for an app says `paperboat = ">=0.6.0"`; an older Paperboat skips the
-`.app.toml` and says so, and reads the rest of the index.
+`<version>/app.toml`, in a folder named after the version, and signed with it: Paperboat reads it before the app is
+installed (`app list`, a command word's hint, the file types it opens). An entry for an app says
+`paperboat = ">=0.6.0"`. An older Paperboat reads only the `.toml` files directly in a package's folder, so it never
+sees the folder and says nothing about it (a `<version>.app.toml` beside the entry made 0.5.0 warn on every command,
+paperboat QA N11; `check_index.py` refuses one).
 
 The first entries were made from paperboat's `toolkits.toml` by its `scripts/index_from_toolkits.py`; this repository
 is the source from now on.
@@ -37,7 +39,7 @@ is the source from now on.
    (`git ls-remote --tags <repo>`; an annotated tag's `^{}` line is the commit).
 
 For an app, the release's workflow drafts the pull request: the entry, its archive's `sha256`, and its `app.toml`
-copied from the release as `packages/<app>/<version>.app.toml`.
+copied from the release as `packages/<app>/<version>/app.toml`.
 
 A published version is never changed or removed: publish a new version instead. Paperboat refuses an entry rewritten
 under a version it has already seen.
@@ -52,7 +54,7 @@ deliberately: that code runs with the signing key. On every pull request and pus
   records that key, since a Paperboat without the key refuses the index;
 - `scripts/check_index.py` on apps and runtimes (paperboat 0.6.0, pb#261): an app's package is named after its app;
   its archive downloads, matches its `sha256` and holds one folder `<app>-<version>` whose `app.toml` is byte for byte
-  the `.app.toml` beside the entry. Of each app's newest version, the home port is in 30471–30499 and no other app's,
+  the `<version>/app.toml` beside the entry. Of each app's newest version, the home port is in 30471–30499 and no other app's,
   and a file type it opens and a command word it adds are no other app's: this index is the referee for its apps. An
   example from an archive has its `example.toml` there. A runtime add-on's `runtime.toml` pins its image by digest and
   names a signer, and `check_runtime_signers.py` (cosign) finds that digest signed by it;

@@ -61,7 +61,7 @@ deliberately: that code runs with the signing key. On every pull request and pus
 - `scripts/check_index.py` on apps and runtimes (paperboat 0.6.0, pb#261): an app's package is named after its app;
   its archive downloads, matches its `sha256` and holds one folder `<app>-<version>` whose `app.toml` is byte for byte
   the `<version>/app.toml` beside the entry. Of each app's newest version, the home port is in 30471–30499 and no other app's,
-  and a file type it opens and a command word it adds are no other app's: this index is the referee for its apps. An
+  and a file type it opens and a command word it adds are no other app's: this index is the referee for its apps. The app's folder in its archive passes `paperboat app check`, run by the CLI this CI builds (`--paperboat`). An
   example from an archive has its `example.toml` there. A runtime add-on's `runtime.toml` pins its image by digest and
   names a signer, and `check_runtime_signers.py` (cosign) finds that digest signed by it;
 - `paperboat index add`: it must read every entry with no warning (the check signs a copy with a throwaway key).

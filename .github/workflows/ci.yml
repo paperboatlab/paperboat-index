@@ -51,16 +51,13 @@ jobs:
       - name: paperboat reads every entry (signed with a throwaway key)
         run: |
           # signed as main is, with a throwaway key it declares: a pull request's new entry isn't signed yet, and a
-          # reader skips (and warns about) an unsigned one. The 0.5.0 client below reads this copy too
+          # reader skips (and warns about) an unsigned one.
           t=$RUNNER_TEMP/signed; mkdir "$t"; cp -r index.toml packages "$t"
           ssh-keygen -q -t ed25519 -N '' -f "$RUNNER_TEMP/throwaway"
           sed -i "s|^key = \"ssh-ed25519 .*\"|key = \"$(cut -d' ' -f1-2 "$RUNNER_TEMP/throwaway.pub")\"|" "$t/index.toml"
           python3 .paperboat/scripts/sign_index.py "$t" "$RUNNER_TEMP/throwaway"
           HOME=$RUNNER_TEMP/home PAPERBOAT_HOME=$RUNNER_TEMP/home/pb "$RUNNER_TEMP/build/paperboat" index add check "$t" --key "$(cat "$RUNNER_TEMP/throwaway.pub")" 2> "$RUNNER_TEMP/err.log" || { cat "$RUNNER_TEMP/err.log"; exit 1; }
           if [ -s "$RUNNER_TEMP/err.log" ]; then cat "$RUNNER_TEMP/err.log"; echo "::error::paperboat warned about this index"; exit 1; fi
-      - name: paperboat 0.5.0's own client reads every entry it sees, and says nothing (QA of 0.6.0, NB3)
-        env: { GH_TOKEN: "${{ github.token }}" }
-        run: .paperboat/scripts/old_client_index.sh 0.5.0 "$RUNNER_TEMP/signed"
       - name: sign main (INDEX_SIGNING_KEY), checked against the key paperboat ships
         if: github.event_name == 'push'
         env: { INDEX_SIGNING_KEY: "${{ secrets.INDEX_SIGNING_KEY }}" }

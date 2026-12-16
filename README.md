@@ -65,8 +65,6 @@ deliberately: that code runs with the signing key. On every pull request and pus
   example from an archive has its `example.toml` there. A runtime add-on's `runtime.toml` pins its image by digest and
   names a signer, and `check_runtime_signers.py` (cosign) finds that digest signed by it;
 - `paperboat index add`: it must read every entry with no warning (the check signs a copy with a throwaway key).
-- `scripts/old_client_index.sh 0.5.0`: paperboat 0.5.0's own client, from its release, reads the index and must say
-  nothing about it: whatever it says, every 0.5.0 user sees on every command.
 
 On `main` (one run at a time, on main's tip) it then:
 

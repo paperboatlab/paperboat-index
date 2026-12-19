@@ -1,3 +1,6 @@
+> [!NOTE]
+> Versions before 1.0.0 are pre-release software and may change.
+
 # paperboat-index
 
 paperboatlab's index of [Paperboat](https://github.com/paperboatlab/paperboat) packages. Every Paperboat reads it:

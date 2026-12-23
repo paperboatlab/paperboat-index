@@ -15,14 +15,14 @@ index.toml                         paperboat-index = 1, name, description, [sign
 packages/<name>/<version>.toml                    one paperboat-package.toml per published version
 packages/<name>/<version>/paperboat-package.toml  instead, a version that Paperboat 0.5.0 can't read
 packages/<app>/<version>/app.toml                 an app's package only: the app.toml in its release, byte for byte
-packages-2/…                                      the same layout, read only by a Paperboat after 0.13.1
+packages-2/…                                      the same layout, read by Paperboat from 0.15.0 on
 SHA256SUMS, SHA256SUMS.sig         written by CI on main: don't edit
 ```
 
-`packages-2/` is for what an older Paperboat must not see. Paperboat reads it beside `packages/`, under the same
-signature, and takes both as one list of versions for each name; 0.13.1 and before never read it and say nothing about
-it. Apps go there: up to 0.13.1, installing an app's package over a copy installed without the index leaves the old
-app in place. One name and version is in one of the two folders, never both, and an entry's `paperboat-package` is 1:
+`packages-2/` is for what an older Paperboat must not see. It is read from 0.15.0 on, beside `packages/`, under the same
+signature, and both are one list of versions for each name; 0.14.0 and before never read it and say nothing about it.
+Apps go there: up to 0.14.0, installing an app's package over a copy installed without the index leaves the old app in
+place. One name and version is in one of the two folders, never both, and an entry's `paperboat-package` is 1:
 `check_index.py` refuses both faults.
 
 An entry is a `paperboat-package.toml`: `[package]` (name, version, description, publisher, repo),

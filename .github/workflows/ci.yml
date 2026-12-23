@@ -7,7 +7,7 @@ on:
 
 env:
   # paperboat's code this CI runs, with the signing key on main: a fixed commit, bumped deliberately (to a release's)
-  PAPERBOAT_REF: af1e5caf0bc0e15db5fdf2ab4ec6efe8ea2f5382  # paperboat v0.12.0
+  PAPERBOAT_REF: a50cab990e2dbd47941bace05a56b6a4414aa78b  # paperboat#860 (reads packages-2/), on main once it is merged
 
 concurrency:  # main's runs one at a time, none cancelled: each signs main's tip as it finds it
   group: ${{ github.workflow }}-${{ github.event_name == 'push' && 'main' || github.ref }}
@@ -53,6 +53,7 @@ jobs:
           # signed as main is, with a throwaway key it declares: a pull request's new entry isn't signed yet, and a
           # reader skips (and warns about) an unsigned one.
           t=$RUNNER_TEMP/signed; mkdir "$t"; cp -r index.toml packages "$t"
+          [ ! -d packages-2 ] || cp -r packages-2 "$t"
           ssh-keygen -q -t ed25519 -N '' -f "$RUNNER_TEMP/throwaway"
           sed -i "s|^key = \"ssh-ed25519 .*\"|key = \"$(cut -d' ' -f1-2 "$RUNNER_TEMP/throwaway.pub")\"|" "$t/index.toml"
           python3 .paperboat/scripts/sign_index.py "$t" "$RUNNER_TEMP/throwaway"

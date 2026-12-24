@@ -34,7 +34,7 @@ jobs:
         env: { CXX: g++-14, CC: gcc-14 }
         run: |
           cmake -S .paperboat -B "$RUNNER_TEMP/build" -G Ninja -DCMAKE_BUILD_TYPE=Release -DPAPERBOAT_BUILD_TESTS=OFF
-          cmake --build "$RUNNER_TEMP/build" --target paperboat
+          cmake --build "$RUNNER_TEMP/build" --target paperboat paperboat_runtimes  # the CLI, and kinds.toml and the runtimes beside it: `package check` reads them
       - name: the key paperboat's latest release ships for this index
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |

@@ -7,7 +7,7 @@ on:
 
 env:
   # paperboat's code this CI runs, with the signing key on main: a fixed commit, bumped deliberately (to a release's)
-  PAPERBOAT_REF: a50cab990e2dbd47941bace05a56b6a4414aa78b  # paperboat#860 (reads packages-2/), on main once it is merged
+  PAPERBOAT_REF: a8367e12e1fe7a18e9ea3a9d8040c21cc5d01538  # v0.15.1
 
 concurrency:  # main's runs one at a time, none cancelled: each signs main's tip as it finds it
   group: ${{ github.workflow }}-${{ github.event_name == 'push' && 'main' || github.ref }}

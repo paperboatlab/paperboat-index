@@ -1,4 +1,4 @@
-2ccf3dff76cc3af8eac15df74ede7de18ff5a0aba2734f567c4b44d48cb883f1  index.toml
+d285401a29c9f678476f679d11b694ade5de2d33ff8190f5fb4e6d84dd75500e  index.toml
 0568b824dda358a87d1bb724a958fe6ed39ed9930e2767327d7efda0f5449324  packages/control/0.1.0.toml
 86cd5f8b6dd31860798aeb54f807d60872301cbbd72e2fb1326490f789a389a8  packages/control/0.1.1.toml
 c0dcf299f26dcc671a1cad5524405cf8a2e786cb654f72fb043aa1a0ddeaba3d  packages/control/0.1.2.toml
@@ -8,6 +8,7 @@ b9bf72ca6f21e9cb94963ed0446bb47401afae39d01515b20c670b1fac1df5d7  packages/julix
 a1700989d031482cfab621a2b0c1d4ea43837ae32ac45df3c3f0cc8fce34f5b3  packages/julixplot/0.2.1.toml
 6eb12bdd2f21137de2cc2d30021f9ffaf1af4fe8ac3020d6ca0b0ec397216143  packages/julixplot/0.2.2.toml
 f88ce59258529c8346c3c94d2e974968c6459233fd9486d9d0c36890dd1bdc93  packages/julixplot/0.2.3.toml
+b01b650421278ca0706f6247b65f429847cbdc0e5d54916158524a4e330feeef  packages/julixplot/0.2.4.toml
 573ccf50b87cc046a5c2b6472aea12d8339d220246325ae46026dffd8002acbe  packages/meshop/0.1.0.toml
 0865b7433a855d349450eb8054ca029ece015fd827d9bfd2edb52d5b73c49f7e  packages/meshop/0.1.1.toml
 e0282e45bfe6eee21ff176ecb2d208a3f25f3aafe2bf4721b3533027ec2aa019  packages/modelica-standard-library/4.0.0.toml

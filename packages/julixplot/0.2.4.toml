@@ -1,0 +1,23 @@
+paperboat-package = 1
+
+[package]
+name        = "julixplot"
+version     = "0.2.4"
+description = "JulixPlot: Julix's plotting for Julia (lines, markers, fields, 2D and 3D axes, layouts, SVG and PNG), with its example."
+publisher   = "paperboatlab"
+repo        = "https://github.com/paperboatlab/JulixPlot.jl.git"
+
+# The Julia package, at its tag: the julia runtime installs the repository at that commit (pb#260), for every folder.
+[[addon]]
+kind     = "julia-package"
+name     = "JulixPlot"
+source   = { git = "https://github.com/paperboatlab/JulixPlot.jl.git", tag = "v0.2.4", commit = "b0bd85f392e1b91d836c4f08abc33d94789b32b2" }
+provides = ["JulixPlot"]
+
+# Julix's JulixPlot example, from the package's own examples/
+[[addon]]
+kind        = "example"
+name        = "03-julixplot"
+description = "JulixPlot figures: a fit with its residual and cost surface in 2D and 3D axes, saved as SVG"
+app         = "julix"
+source      = { git = "https://github.com/paperboatlab/JulixPlot.jl.git", tag = "v0.2.4", commit = "b0bd85f392e1b91d836c4f08abc33d94789b32b2", subdir = "examples/03-julixplot" }

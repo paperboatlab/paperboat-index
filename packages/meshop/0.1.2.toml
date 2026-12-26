@@ -1,0 +1,15 @@
+paperboat-package = 1
+
+[package]
+name        = "meshop"
+version     = "0.1.2"
+description = "Triangle mesh blocks on VCGlib (GPL-3.0): load, save, stats and a print check."
+publisher   = "paperboatlab"
+repo        = "https://github.com/paperboatlab/simplicial-toolkit-meshop.git"
+
+[[addon]]
+kind     = "toolkit"
+name     = "meshop"
+host     = ">=0.16.0"
+source   = { git = "https://github.com/paperboatlab/simplicial-toolkit-meshop.git", tag = "v0.1.2", commit = "dd0312e8011ab98739959954a9b47b644ac11c81" }
+provides = ["check", "import", "load", "mesh", "save", "stats"]

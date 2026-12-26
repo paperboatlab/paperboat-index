@@ -1,0 +1,18 @@
+paperboat-package = 1
+
+[package]
+name        = "control"
+version     = "0.4.0"
+description = "Control blocks: filters, nonlinear and discrete blocks, lqr, observers and kalman, and per-step mpc, lp_step, nmpc (needs optimization)."
+publisher   = "paperboatlab"
+repo        = "https://github.com/paperboatlab/simplicial-toolkit-control.git"
+
+[dependencies]
+"optimization" = "*"
+
+[[addon]]
+kind     = "toolkit"
+name     = "control"
+host     = ">=0.16.0"
+source   = { git = "https://github.com/paperboatlab/simplicial-toolkit-control.git", tag = "v0.4.0", commit = "fe4d53c10f7f49f5b2f4cc29138abca8297a24fd" }
+provides = ["backlash", "biquad", "bode", "c2d", "controllability", "discrete_derivative", "ema", "filter", "foh", "friction", "kalman", "kalman_gain", "lag", "lead_lag", "lp_step", "lqr", "median", "moving_average", "mpc", "nmpc", "notch", "observability", "observer", "place", "quantizer", "rate_limiter", "rhs", "second_order", "state_feedback", "tapped_delay", "washout"]

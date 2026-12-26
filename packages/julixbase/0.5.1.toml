@@ -1,0 +1,15 @@
+paperboat-package = 1
+
+[package]
+name        = "julixbase"
+version     = "0.5.1"
+description = "JulixBase: Julix's Julia package for stations run in Julia, time series and results files."
+publisher   = "paperboatlab"
+repo        = "https://github.com/paperboatlab/JulixBase.jl.git"
+
+# The Julia package, at its tag: the julia runtime installs the repository at that commit (pb#260), for every folder.
+[[addon]]
+kind     = "julia-package"
+name     = "JulixBase"
+source   = { git = "https://github.com/paperboatlab/JulixBase.jl.git", tag = "v0.5.1", commit = "e862e4d83b50c3cbf033c9161d207d0bac5b2fc3" }
+provides = ["JulixBase"]

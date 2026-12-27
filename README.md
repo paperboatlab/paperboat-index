@@ -28,7 +28,8 @@ old app in place. One name and version is in one of the two folders, never both,
 An entry is a `paperboat-package.toml`: `[package]` (name, version, description, publisher, repo),
 `[dependencies]` (`"<package>" = "<version range>"`), and one `[[addon]]` per thing it installs:
 `kind` (`toolkit`, `app`, `runtime`, …), `name`, `source` pinned to a commit
-(`{ git = "…", tag = "v1.2.0", commit = "<40 hex>" }`) and what it `provides`.
+(`{ git = "…", tag = "v1.2.0", commit = "<40 hex>" }`) and what it `provides`: a toolkit's blocks, less those Simplicial has built in
+(paperboat's CI compares the newest version with `scripts/check_toolkits.py` and fails on a difference).
 
 Paperboat 0.5.0 reads every `.toml` file directly in a package's folder as an entry, and warns on every command
 about one it can't read. An entry that uses a key it doesn't know (`plugin`, Paperboat 0.6.0) is therefore

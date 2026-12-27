@@ -1,0 +1,15 @@
+paperboat-package = 1
+
+[package]
+name        = "opencv"
+version     = "0.2.5"
+description = "Image processing blocks, view monitor, and image station object (OpenCV)."
+publisher   = "paperboatlab"
+repo        = "https://github.com/paperboatlab/simplicial-toolkit-opencv.git"
+
+[[addon]]
+kind     = "toolkit"
+name     = "opencv"
+host     = ">=0.16.0"
+source   = { git = "https://github.com/paperboatlab/simplicial-toolkit-opencv.git", tag = "v0.2.5", commit = "e1399927de7c8693d6a167f5182f1c10092163b9" }
+provides = ["absdiff", "adaptive_threshold", "background", "bitwise", "blend", "blur", "canny", "centroid", "clahe", "close", "contours", "convert", "crop", "dilate", "distance", "draw", "equalize", "erode", "flip", "gray", "hough_circles", "hough_lines", "hsv_range", "image", "invert", "laplacian", "median", "normalize", "open", "resize", "rotate", "save", "sobel", "stats", "template_match", "view"]

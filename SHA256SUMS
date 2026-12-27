@@ -1,4 +1,4 @@
-8bc8c6bb100e7a4d0447afa15da079d3f1125f42b053f26f33050c7c2d8a30a4  index.toml
+18ae4757739ee973e3ec680d8026711e274ea6eff2af3b22f77b764fb4d6dc0e  index.toml
 0568b824dda358a87d1bb724a958fe6ed39ed9930e2767327d7efda0f5449324  packages/control/0.1.0.toml
 86cd5f8b6dd31860798aeb54f807d60872301cbbd72e2fb1326490f789a389a8  packages/control/0.1.1.toml
 c0dcf299f26dcc671a1cad5524405cf8a2e786cb654f72fb043aa1a0ddeaba3d  packages/control/0.1.2.toml
@@ -23,6 +23,7 @@ ace0f4cda24fdf0bcc22ee5c323aacf2e6bc0cac65c465b3c84095f153780d12  packages/openc
 8c22303126a4e07973db7a040de3743fde75391adcd8abb0b706ff3df44ea71e  packages/opencv/0.2.1.toml
 8469d3b8c830df54656548fd5ceb36feeb553e9b67557e33bcfc6abed21a6ece  packages/opencv/0.2.2.toml
 1d6940422ccba99e476794669f8105523d34e5f59e763fed552063db85bf364d  packages/opencv/0.2.3.toml
+ff58ca1b715a50aa1901de472b23be9f1270700a51503cabc61b6cd881433e9e  packages/opencv/0.2.4.toml
 e505e1f6744a1611d6fbf968c2bf1896359c439b5d2378de35db40b2ce33e8d4  packages/optimization/0.1.0.toml
 a3c4204201d20e6fa848c88ebf98625240b92ab3e688302b01d89dc3ebf38ed7  packages/optimization/0.1.1.toml
 d70b602c5133fca1c5654ba0a590a066f6dea5896c3987fb242230f4e4441797  packages/optimization/0.2.0.toml

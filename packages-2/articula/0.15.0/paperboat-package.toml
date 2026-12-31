@@ -1,0 +1,19 @@
+paperboat-package = 2
+
+[package]
+name = "articula"
+version = "0.15.0"
+label = "Articula"
+description = "Acausal modelling: an OpenModelica editor"
+license = "GPL-3.0-only"
+publisher = "paperboatlab"
+repo = "https://github.com/paperboatlab/articula"
+paperboat = ">=0.20.0"
+
+[[addon]]
+kind = "app"
+name = "articula"
+source = [
+  { url = "https://github.com/paperboatlab/articula/releases/download/v0.15.0/articula-0.15.0.tar.gz", sha256 = "89cfc5c77e6efbb63bd67093042101098a28482865f3ae7cf77a22b47a521003", platforms = ["linux-x86_64"] },
+  { url = "https://github.com/paperboatlab/articula/releases/download/v0.15.0/articula-0.15.0-darwin-arm64.tar.gz", sha256 = "508aad3d0b74010c857c2f6500d47aa5e7cdf8e9e35a911ef849e1ea8c14a4bf", platforms = ["darwin-arm64"] },
+]

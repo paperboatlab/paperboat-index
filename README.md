@@ -22,8 +22,9 @@ SHA256SUMS, SHA256SUMS.sig         written by CI on main: don't edit
 `packages-2/` is for what an older Paperboat must not see. It is read from 0.15.0 on, beside `packages/`, under the same
 signature, and both are one list of versions for each name; Paperboat before 0.15.0 never reads it and says nothing
 about it. Apps go there: before 0.14.1, installing an app's package over a copy installed without the index leaves the
-old app in place. One name and version is in one of the two folders, never both, and an entry's `paperboat-package` is 1:
-`check_index.py` refuses both faults.
+old app in place. One name and version is in one of the two folders, never both, and an entry's `paperboat-package`
+follows its `paperboat` range: 2 when that asks for Paperboat 0.20.0 or later, else 1. A Paperboat before 0.20.0 passes
+over a 2 and takes the newest version with a 1. `check_index.py` refuses both faults.
 
 An entry is a `paperboat-package.toml`: `[package]` (name, version, description, publisher, repo),
 `[dependencies]` (`"<package>" = "<version range>"`), and one `[[addon]]` per thing it installs:

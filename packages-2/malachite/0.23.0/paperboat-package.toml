@@ -1,0 +1,19 @@
+paperboat-package = 2
+
+[package]
+name = "malachite"
+version = "0.23.0"
+label = "Malachite"
+description = "The hub of your work: notes, cells and every app's files"
+license = "GPL-3.0-only"
+publisher = "paperboatlab"
+repo = "https://github.com/paperboatlab/malachite"
+paperboat = ">=0.20.0"
+
+[[addon]]
+kind = "app"
+name = "malachite"
+source = [
+  { url = "https://github.com/paperboatlab/malachite/releases/download/v0.23.0/malachite-0.23.0-app.tar.gz", sha256 = "b95e8cc9746575a24c3533c10747626ede87fe37e04418eebcf4c0772e7a663e", platforms = ["linux-x86_64"] },
+  { url = "https://github.com/paperboatlab/malachite/releases/download/v0.23.0/malachite-0.23.0-darwin-arm64-app.tar.gz", sha256 = "7960c87a09c4c8d878112d69eaea94340a2a959ffcdfa0090b6c7d77e645668b", platforms = ["darwin-arm64"] },
+]

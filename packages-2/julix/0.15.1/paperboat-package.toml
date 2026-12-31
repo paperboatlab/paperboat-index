@@ -1,0 +1,49 @@
+paperboat-package = 2
+
+[package]
+name = "julix"
+version = "0.15.1"
+label = "Julix"
+description = "Julia workbench: scripts, a console, variables and figures"
+license = "GPL-3.0-only"
+publisher = "paperboatlab"
+repo = "https://github.com/paperboatlab/julix"
+paperboat = ">=0.21.0"
+
+[[addon]]
+kind = "app"
+name = "julix"
+source = [
+  { url = "https://github.com/paperboatlab/julix/releases/download/v0.15.1/julix-0.15.1.tar.gz", sha256 = "267692fb2ea8c0fd5953d95f4e5b26b267399692200d601106cdbfcfaa805e0f", platforms = ["linux-x86_64"] },
+  { url = "https://github.com/paperboatlab/julix/releases/download/v0.15.1/julix-0.15.1-darwin-arm64.tar.gz", sha256 = "d602ee35db9dcbcd73bd2ab8f978b5939420fb4bff5b26712e42d73190bd9501", platforms = ["darwin-arm64"] },
+]
+
+[[addon]]
+kind = "example"
+name = "01-numerics"
+description = "Scripts and cells: linear algebra and a damped pendulum, standard library only"
+app = "julix"
+source = [
+  { url = "https://github.com/paperboatlab/julix/releases/download/v0.15.1/julix-0.15.1.tar.gz", sha256 = "267692fb2ea8c0fd5953d95f4e5b26b267399692200d601106cdbfcfaa805e0f", subdir = "examples/01-numerics", platforms = ["linux-x86_64"] },
+  { url = "https://github.com/paperboatlab/julix/releases/download/v0.15.1/julix-0.15.1-darwin-arm64.tar.gz", sha256 = "d602ee35db9dcbcd73bd2ab8f978b5939420fb4bff5b26712e42d73190bd9501", subdir = "examples/01-numerics", platforms = ["darwin-arm64"] },
+]
+
+[[addon]]
+kind = "example"
+name = "02-notebook"
+description = "A notebook of cells: fit a step response, draw it as SVG without a package"
+app = "julix"
+source = [
+  { url = "https://github.com/paperboatlab/julix/releases/download/v0.15.1/julix-0.15.1.tar.gz", sha256 = "267692fb2ea8c0fd5953d95f4e5b26b267399692200d601106cdbfcfaa805e0f", subdir = "examples/02-notebook", platforms = ["linux-x86_64"] },
+  { url = "https://github.com/paperboatlab/julix/releases/download/v0.15.1/julix-0.15.1-darwin-arm64.tar.gz", sha256 = "d602ee35db9dcbcd73bd2ab8f978b5939420fb4bff5b26712e42d73190bd9501", subdir = "examples/02-notebook", platforms = ["darwin-arm64"] },
+]
+
+[[addon]]
+kind = "example"
+name = "04-cart-pole-casadi"
+description = "Optimal control with CasADiNative.jl from the General registry: a cart-pole swing-up, solved with Ipopt"
+app = "julix"
+source = [
+  { url = "https://github.com/paperboatlab/julix/releases/download/v0.15.1/julix-0.15.1.tar.gz", sha256 = "267692fb2ea8c0fd5953d95f4e5b26b267399692200d601106cdbfcfaa805e0f", subdir = "examples/04-cart-pole-casadi", platforms = ["linux-x86_64"] },
+  { url = "https://github.com/paperboatlab/julix/releases/download/v0.15.1/julix-0.15.1-darwin-arm64.tar.gz", sha256 = "d602ee35db9dcbcd73bd2ab8f978b5939420fb4bff5b26712e42d73190bd9501", subdir = "examples/04-cart-pole-casadi", platforms = ["darwin-arm64"] },
+]

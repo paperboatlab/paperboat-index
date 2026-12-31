@@ -1,0 +1,19 @@
+paperboat-package = 2
+
+[package]
+name = "simplicial"
+version = "0.18.0"
+label = "Simplicial"
+description = "Visual flow, station and block-diagram simulation"
+license = "GPL-3.0-only"
+publisher = "paperboatlab"
+repo = "https://github.com/paperboatlab/simplicial"
+paperboat = ">=0.20.0"
+
+[[addon]]
+kind = "app"
+name = "simplicial"
+source = [
+  { url = "https://github.com/paperboatlab/simplicial/releases/download/v0.18.0/simplicial-0.18.0.tar.gz", sha256 = "d36bc808854409e4e2a4c9b8cd5a4124cba16334f99d06dc74afaf5c5e7d40f9", platforms = ["linux-x86_64"] },
+  { url = "https://github.com/paperboatlab/simplicial/releases/download/v0.18.0/simplicial-0.18.0-darwin-arm64.tar.gz", sha256 = "d79bc711c195f5374dc7ed96712ef4f41e38a80f2d0d8a4aa17af12c66ec1885", platforms = ["darwin-arm64"] },
+]

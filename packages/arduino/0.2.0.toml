@@ -1,0 +1,72 @@
+paperboat-package = 2
+
+[package]
+name        = "arduino"
+version     = "0.2.0"
+description = "Puts a Simplicial flow on an Arduino Uno. The Paperboat Simplicial Toolkit for Arduino is free for you, your school and your hobby. You may not sell a device that has a program made with it. You may not use it for work that earns money. Arduino® is a trademark of Arduino S.r.l."
+alias       = ["uno", "microcontroller", "board", "hardware", "toolkit-for-arduino"]
+license     = "PolyForm-Noncommercial-1.0.0 AND LicenseRef-Paperboat-Simplicial-Toolkit-for-Arduino"
+publisher   = "paperboatlab"
+repo        = "https://github.com/paperboatlab/simplicial-toolkit-arduino"
+paperboat   = ">=0.20.0"
+
+[[addon]]
+kind     = "toolkit"
+name     = "arduino"
+host     = ">=0.18.0"
+description = "The Arduino Uno for Simplicial: its pins and the C++ that a written program calls."
+alias    = ["pins", "uno", "hardware", "gpio", "sensors", "motor"]
+source   = { url = "https://github.com/paperboatlab/simplicial-toolkit-arduino/releases/download/v0.2.0/arduino-0.2.0.tar.gz", sha256 = "a3ce82a78b4b1483e3510bf09eeb17c272aec38976ceeec8afc66fbfc1966cb7", subdir = "engine/toolkit/arduino" }
+
+[[addon]]
+kind        = "example"
+name        = "blink"
+description = "The Uno's own light blinks as fast as a slider says. It needs no other parts"
+app         = "simplicial"
+source      = { url = "https://github.com/paperboatlab/simplicial-toolkit-arduino/releases/download/v0.2.0/arduino-0.2.0.tar.gz", sha256 = "a3ce82a78b4b1483e3510bf09eeb17c272aec38976ceeec8afc66fbfc1966cb7", subdir = "examples/blink" }
+
+[[addon]]
+kind        = "example"
+name        = "motor-speed"
+description = "A knob sets the speed of a motor: a PID drives it and an encoder measures it"
+app         = "simplicial"
+source      = { url = "https://github.com/paperboatlab/simplicial-toolkit-arduino/releases/download/v0.2.0/arduino-0.2.0.tar.gz", sha256 = "a3ce82a78b4b1483e3510bf09eeb17c272aec38976ceeec8afc66fbfc1966cb7", subdir = "examples/motor-speed" }
+
+[[addon]]
+kind        = "example"
+name        = "motor-rig"
+description = "A geared motor with an encoder on the Uno's pins, as a model in Articula 0.15.0 or newer"
+app         = "articula"
+source      = { url = "https://github.com/paperboatlab/simplicial-toolkit-arduino/releases/download/v0.2.0/arduino-0.2.0.tar.gz", sha256 = "a3ce82a78b4b1483e3510bf09eeb17c272aec38976ceeec8afc66fbfc1966cb7", subdir = "examples/motor-rig" }
+
+[[addon]]
+kind        = "example"
+name        = "motor-rig-station"
+description = "The motor rig, ready to try a flow on. It needs no OpenModelica"
+app         = "simplicial"
+source      = { url = "https://github.com/paperboatlab/simplicial-toolkit-arduino/releases/download/v0.2.0/motor-rig-station.tar.gz", sha256 = "841023be47a76cf7617c2126227dfc4a8c197caa3e6d0480b4848b329ea75aaf" }
+
+# The compiler and the program that sends to a board, from the toolkit repository's release tools-15.3.0, with their
+# sources beside them.
+# Paperboat puts each in <Paperboat's folder>/tools/<name>/, where a target's commands find it.
+[[addon]]
+kind = "tool"
+name = "avr-gcc"
+description = "Builds a flow's C++ into a program for the board's ATmega328P."
+alias = ["compiler", "gcc", "avr-libc", "toolchain", "atmega328p"]
+source = [
+  { url = "https://github.com/paperboatlab/simplicial-toolkit-arduino/releases/download/tools-15.3.0/avr-gcc-15.3.0-linux-x86_64.tar.gz", sha256 = "af4e4f8de2e0b79cc2da528694405e53b5134f60a903de92503d73dfc65d1db6", platforms = ["linux-x86_64"] },
+  { url = "https://github.com/paperboatlab/simplicial-toolkit-arduino/releases/download/tools-15.3.0/avr-gcc-15.3.0-linux-arm64.tar.gz", sha256 = "96a63a42e1a8d7e8be9632372db331b7a5e419336a6ef693a48aa2cd30a7442a", platforms = ["linux-arm64"] },
+  { url = "https://github.com/paperboatlab/simplicial-toolkit-arduino/releases/download/tools-15.3.0/avr-gcc-15.3.0-darwin-arm64.tar.gz", sha256 = "5dde11e91b875bb2a65fd12c04c4ad355d1bac9899d80a9969e97f00e4a47251", platforms = ["darwin-arm64"] },
+]
+
+[[addon]]
+kind = "tool"
+name = "avrdude"
+description = "Sends a built program to the board over its USB cable."
+alias = ["upload", "flash", "programmer", "bootloader", "serial"]
+source = [
+  { url = "https://github.com/paperboatlab/simplicial-toolkit-arduino/releases/download/tools-15.3.0/avrdude-8.3-linux-x86_64.tar.gz", sha256 = "f690ff92d3f99f2d605603de064653cc579ac736c8a80d9d87b6a5f052b25233", platforms = ["linux-x86_64"] },
+  { url = "https://github.com/paperboatlab/simplicial-toolkit-arduino/releases/download/tools-15.3.0/avrdude-8.3-linux-arm64.tar.gz", sha256 = "1d360c120c4dbd5f9d4f5866057607b622d762e177a1222d1e5c94f12ee99f6b", platforms = ["linux-arm64"] },
+  { url = "https://github.com/paperboatlab/simplicial-toolkit-arduino/releases/download/tools-15.3.0/avrdude-8.3-darwin-arm64.tar.gz", sha256 = "8df8b51776f163d1ed0bcf2b4a44bdfef9948294b6cf5d92574118d3c806a96b", platforms = ["darwin-arm64"] },
+]

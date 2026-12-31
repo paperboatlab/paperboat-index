@@ -50,6 +50,10 @@ paperboat QA N11; `check_index.py` refuses one).
 The first entries were made from paperboat's `toolkits.toml` by its `scripts/index_from_toolkits.py`; this repository
 is the source from now on.
 
+A package leaves only as a whole, and only when `left.toml` says so on a line of its own, with its name, the date and
+what to install instead: `<name> = { date = 2026-12-31, instead = "<package>" }`. Its name stays taken: it has no entry
+again, and the line stays (`check_index.py`).
+
 ## Publishing a version
 
 1. Tag the release in the package's repository.

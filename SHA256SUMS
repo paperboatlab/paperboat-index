@@ -1,4 +1,4 @@
-1431a7aa83a9a834250eb7f1837c4de99629f6f2dbb447132e0dfc4776af9a70  index.toml
+809abf8101e010924f553973ad820eb6be77619c43f583a2965148e651c6cc69  index.toml
 3f47ac6d8933ec63b0eb3dc17bb9bac3696c4a0145a1788183c0863aca6ea81b  packages/arduino/0.2.0.toml
 2a96319a682a1945dc86180722a4a56756a9651c626a8291ec1a966546441fc9  packages/arduino/0.3.0.toml
 0568b824dda358a87d1bb724a958fe6ed39ed9930e2767327d7efda0f5449324  packages/control/0.1.0.toml
@@ -36,14 +36,20 @@ d4abeb50bb696f4a53c638da6052ba229a4c2e5df87114608cbe4b0a82798811  packages-2/art
 f3481a02789d0f89c2096da5a3fd24919fb3557bb2b5299aa7a384c2d3759bf5  packages-2/articula/0.15.0/app.toml
 546750a7756d2e39049afd2cb41efe8402e6ecdb1c51d3a5956d85bf537560f3  packages-2/articula/0.16.0/paperboat-package.toml
 f3481a02789d0f89c2096da5a3fd24919fb3557bb2b5299aa7a384c2d3759bf5  packages-2/articula/0.16.0/app.toml
+6b7665d6135b5011316b1399c4512634c43131add0b18727d625ada22f755417  packages-2/articula/0.17.0/paperboat-package.toml
+f3481a02789d0f89c2096da5a3fd24919fb3557bb2b5299aa7a384c2d3759bf5  packages-2/articula/0.17.0/app.toml
 221026a736234cdac7e62449770362bf0be20012a465f0d29e035b31542c1d28  packages-2/julix/0.15.0/paperboat-package.toml
 a307b44ec3a48e67ecfc2066674939171bb0cb85b06402775c7054428fc0b8b4  packages-2/julix/0.15.0/app.toml
 9403ad445180df2431ae3be57a5d0d3211deb721a172667b81f7fb7ff2c0e28d  packages-2/julix/0.15.1/paperboat-package.toml
 a307b44ec3a48e67ecfc2066674939171bb0cb85b06402775c7054428fc0b8b4  packages-2/julix/0.15.1/app.toml
+f40921d094c2a4b0e9300aef353edd026b92a38def297b2cd30fbed69fa25663  packages-2/julix/0.16.0/paperboat-package.toml
+a307b44ec3a48e67ecfc2066674939171bb0cb85b06402775c7054428fc0b8b4  packages-2/julix/0.16.0/app.toml
 b25093d178f6848e7e879405e0487f7f83591c0eb2aceb8df7bb102bbd07f10b  packages-2/malachite/0.21.0/paperboat-package.toml
 41c31954939c5d32171c0da695d85d0177f97fe934b278067024710cb290b2eb  packages-2/malachite/0.21.0/app.toml
 bd1f502cd5e4458124ee6d4999ef73459b87bf970147db8d81dd3ab7afb903bd  packages-2/malachite/0.23.0/paperboat-package.toml
 41c31954939c5d32171c0da695d85d0177f97fe934b278067024710cb290b2eb  packages-2/malachite/0.23.0/app.toml
+e4b840ac5be0b696e5c2a84d4c007d503fc40c30e09415acf6dc4c3418b5065c  packages-2/malachite/0.24.0/paperboat-package.toml
+41c31954939c5d32171c0da695d85d0177f97fe934b278067024710cb290b2eb  packages-2/malachite/0.24.0/app.toml
 12b1964d0159f0e0e4be923699eb8a99d2be46b2ae0b2f534216480bede153cc  packages-2/simplicial/0.18.0/paperboat-package.toml
 787174e76f40f1fb4ea0c252e1ae0813d8d7330c3ec018a91664dff1d7ca6077  packages-2/simplicial/0.18.0/app.toml
 2b2fe3c5683ebf3289747e30cf7d60e714f8a2a1c0bf14282ab32990eb0d3118  packages-2/simplicial/0.19.0/paperboat-package.toml
